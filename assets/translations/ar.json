@@ -1,0 +1,102 @@
+{
+  "app": {
+    "name": "مسار"
+  },
+  "common": {
+    "retry": "إعادة المحاولة"
+  },
+  "plan": {
+    "pickup_title": "من وين نبدأ؟",
+    "pickup_helper": "حرّك الخريطة وحدد موقع الانطلاق",
+    "pickup_action": "تأكيد موقع الانطلاق",
+    "destination_title": "وين وجهتك؟",
+    "destination_helper": "حرّك الخريطة وحدد وجهتك",
+    "destination_action": "تأكيد الوجهة",
+    "destination_too_close": "الوجهة قريبة جدًا. حرّك الخريطة لمكان أبعد",
+    "ready_title": "مشوارك جاهز",
+    "via": "عبر {street}",
+    "duration": "مدة المشوار",
+    "distance": "المسافة",
+    "start_action": "ابدأ المشوار",
+    "loading_title": "نجهّز مسارك",
+    "loading_helper": "نبحث عن طريق مناسب لوجهتك",
+    "error_title": "ما قدرنا نجهّز المسار",
+    "start_error_title": "ما قدرنا نبدأ المشوار"
+  },
+  "place": {
+    "searching": "نحدد الموقع",
+    "near": "قريب من {name}",
+    "unnamed": "موقع محدد على الخريطة",
+    "area_in_city": "{area}، الرياض",
+    "city": "الرياض"
+  },
+  "tracking": {
+    "title": "في الطريق إلى وجهتك",
+    "eta": "وقت الوصول المتوقع",
+    "remaining": "المسافة المتبقية",
+    "car_description": "{model} · {color}",
+    "lost_title": "الاتصال منقطع",
+    "lost_helper": "نحاول إعادة الاتصال بالكابتن. يظهر آخر موقع معروف على الخريطة",
+    "last_eta": "آخر وقت معروف",
+    "last_remaining": "آخر مسافة معروفة",
+    "last_update_since": "آخر تحديث منذ {duration}",
+    "back_title": "عاد الاتصال بالكابتن",
+    "back_helper": "تم استئناف تحديث الموقع"
+  },
+  "arrived": {
+    "title": "الحمد لله على السلامة",
+    "helper": "وصلت إلى وجهتك",
+    "time": "وقت الوصول {time}",
+    "action": "إنهاء المشوار"
+  },
+  "units": {
+    "duration_minutes": {
+      "zero": "أقل من دقيقة",
+      "one": "دقيقة",
+      "two": "دقيقتين",
+      "few": "{} دقائق",
+      "many": "{} دقيقة",
+      "other": "{} دقيقة"
+    },
+    "duration_seconds": {
+      "zero": "لحظات",
+      "one": "ثانية",
+      "two": "ثانيتين",
+      "few": "{} ثوانٍ",
+      "many": "{} ثانية",
+      "other": "{} ثانية"
+    },
+    "minute_unit": {
+      "zero": "دقيقة",
+      "one": "دقيقة",
+      "two": "دقيقة",
+      "few": "دقائق",
+      "many": "دقيقة",
+      "other": "دقيقة"
+    },
+    "kilometer": "كم",
+    "meter": "م",
+    "measure": "{value} {unit}",
+    "clock_am": "{time} ص",
+    "clock_pm": "{time} م"
+  },
+  "semantics": {
+    "map": "خريطة الرياض",
+    "back": "رجوع للخطوة السابقة",
+    "recenter": "توسيط الخريطة على السيارة",
+    "cut_connection": "محاكاة انقطاع الاتصال",
+    "restore_connection": "إعادة الاتصال",
+    "plate": "لوحة السيارة {letters} {digits}",
+    "rating": "تقييم الكابتن {rating}",
+    "progress": "قطعنا {percent}% من المشوار"
+  },
+  "errors": {
+    "unknown": "صار خطأ غير متوقع. جرّب مرة ثانية",
+    "no_internet": "ما فيه اتصال بالإنترنت. تأكد من الشبكة وجرّب مرة ثانية",
+    "timeout": "الخدمة تأخرت في الرد. جرّب مرة ثانية",
+    "route_unavailable": "تعذّر تحميل الطريق الآن. جرّب مرة ثانية",
+    "no_route": "ما لقينا طريقًا بين النقطتين. اختر وجهة ثانية",
+    "busy": "الخدمة مشغولة الآن. انتظر لحظات وجرّب مرة ثانية",
+    "trip_unavailable": "تعذّر الوصول إلى الكابتن. جرّب مرة ثانية"
+  }
+}

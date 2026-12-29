@@ -1,0 +1,56 @@
+name: masar
+description: "Interactive ride tracking map for Riyadh."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State and structure
+  bloc_concurrency: ^0.3.2
+  either_dart: ^1.0.0
+  equatable: ^3.0.0
+  flutter_bloc: ^9.1.4
+  get_it: ^9.3.0
+
+  # Routing server and live trip
+  dio: ^5.11.1
+  firebase_auth: ^7.2.0
+  firebase_core: ^5.3.0
+  firebase_database: ^13.2.0
+
+  # Interface
+  clock: ^1.1.2
+  easy_localization: ^3.0.8
+  flutter_svg: ^2.6.0
+  google_maps_flutter: ^2.20.1
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  bloc_test: ^10.0.2
+  fake_async: ^1.3.3
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  google_maps_flutter_platform_interface: ^2.18.0
+  mocktail: ^1.0.5
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/
+    - assets/icons/
+    - assets/translations/
+
+  fonts:
+    # One variable font: every weight comes from the same file.
+    - family: Alexandria
+      fonts:
+        - asset: assets/fonts/Alexandria.ttf

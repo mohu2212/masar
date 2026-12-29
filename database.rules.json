@@ -1,0 +1,63 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "trips": {
+      "$tripId": {
+        // Only the two people on a trip see it.
+        ".read": "auth != null && (data.child('riderId').val() === auth.uid || data.child('captainId').val() === auth.uid)",
+
+        // The rider opens an empty trip, and later removes it. Nothing else
+        // about it can be changed from here.
+        ".write": "auth != null && ((!data.exists() && newData.child('riderId').val() === auth.uid && !newData.hasChild('captainId') && !newData.hasChild('location')) || (!newData.exists() && data.child('riderId').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['riderId', 'createdAt'])",
+
+        "riderId": {
+          ".validate": "newData.isString()"
+        },
+        "createdAt": {
+          ".validate": "newData.val() === now || newData.val() === data.val()"
+        },
+
+        // Taken once, by somebody other than the rider, and never handed over.
+        "captainId": {
+          ".write": "auth != null && data.parent().exists() && !data.exists() && newData.val() === auth.uid && data.parent().child('riderId').val() !== auth.uid",
+          ".validate": "newData.isString()"
+        },
+
+        // The newest report of the captain. An older one cannot replace it.
+        "location": {
+          ".write": "auth != null && newData.exists() && data.parent().child('captainId').val() === auth.uid",
+          ".validate": "newData.hasChildren(['sessionId', 'sequence', 'latitude', 'longitude', 'heading', 'capturedAt', 'status']) && (!data.exists() || newData.child('sequence').val() > data.child('sequence').val())",
+          "sessionId": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+          },
+          "sequence": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0"
+          },
+          "latitude": {
+            ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+          },
+          "longitude": {
+            ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+          },
+          "heading": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 360"
+          },
+          "capturedAt": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "status": {
+            ".validate": "newData.val() === 'onTheWay' || newData.val() === 'arrived'"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
